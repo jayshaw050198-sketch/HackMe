@@ -1,0 +1,524 @@
+/* ===== MAIN PAGE ===== */
+
+.hacker-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #050505;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  font-family: "Courier New", monospace;
+}
+
+/* ===== BACKGROUND GRID ===== */
+
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 0, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.07) 1px, transparent 1px);
+  background-size: 45px 45px;
+  animation: gridMove 20s linear infinite;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 900px;
+  }
+}
+
+/* ===== SCANLINES ===== */
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(255, 255, 255, 0.025) 4px
+  );
+  animation: scanMove 8s linear infinite;
+}
+
+@keyframes scanMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 100px;
+  }
+}
+
+/* ===== FLOATING PARTICLES ===== */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #ff2525;
+  box-shadow: 0 0 10px #ff0000;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 0, 0, 0.25);
+  position: relative;
+  z-index: 6;
+}
+
+.logo {
+  font-size: 22px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  color: white;
+}
+
+.logo-bracket {
+  color: #ff1e1e;
+}
+
+.nav-status {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #aaa;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: red;
+  border-radius: 50%;
+  margin-right: 10px;
+  box-shadow: 0 0 12px red;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* ===== MAIN LAYOUT ===== */
+
+.main-container {
+  min-height: calc(100vh - 135px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  padding: 30px;
+  position: relative;
+  z-index: 4;
+}
+
+/* ===== SIDE TEXT ===== */
+
+.side-text {
+  font-size: 10px;
+  line-height: 2.5;
+  color: #777;
+  letter-spacing: 1px;
+  animation: fadeIn 2s ease;
+}
+
+.side-text p {
+  margin: 8px 0;
+}
+
+.red-text {
+  color: #ff3030;
+  text-shadow: 0 0 8px red;
+}
+
+/* ===== LOGIN CARD ===== */
+
+.login-card {
+  width: 420px;
+  max-width: 100%;
+  padding: 35px;
+  background: rgba(12, 12, 12, 0.94);
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  position: relative;
+  box-shadow:
+    0 0 30px rgba(255, 0, 0, 0.08),
+    inset 0 0 30px rgba(255, 0, 0, 0.025);
+  animation: cardEntry 0.8s ease-out;
+  transition: 0.3s;
+}
+
+/* Animated glowing border */
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid red;
+  opacity: 0;
+  animation: borderPulse 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes borderPulse {
+  0%, 100% {
+    opacity: 0;
+    box-shadow: 0 0 0 red;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(255, 0, 0, 0.3);
+  }
+}
+
+@keyframes cardEntry {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+.live {
+  color: red;
+  animation: blink 1s infinite;
+}
+
+/* ===== GLITCH TITLE ===== */
+
+.glitch-title {
+  margin-top: 35px;
+  font-size: 29px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  position: relative;
+  width: fit-content;
+  animation: titleFlicker 5s infinite;
+}
+
+.glitch-title::before,
+.glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #0c0c0c;
+  overflow: hidden;
+}
+
+.glitch-title::before {
+  color: red;
+  animation: glitch1 3s infinite;
+}
+
+.glitch-title::after {
+  color: white;
+  animation: glitch2 2s infinite;
+}
+
+@keyframes glitch1 {
+  0%, 90%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  92% {
+    clip-path: inset(20% 0 70% 0);
+    transform: translate(-4px, -2px);
+  }
+  94% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(4px, 2px);
+  }
+  96% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(-2px, 1px);
+  }
+}
+
+@keyframes glitch2 {
+  0%, 88%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  90% {
+    clip-path: inset(70% 0 5% 0);
+    transform: translate(3px, 1px);
+  }
+  93% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(-3px, -1px);
+  }
+}
+
+@keyframes titleFlicker {
+  0%, 96%, 98%, 100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.4;
+  }
+}
+
+/* ===== TEXT ===== */
+
+.subtitle {
+  color: #ff3333;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+.terminal-line {
+  color: #999;
+  font-size: 11px;
+  margin: 30px 0;
+}
+
+.terminal-line span:first-child {
+  color: red;
+}
+
+.cursor {
+  color: red;
+  animation: blink 0.7s infinite;
+}
+
+/* ===== FORM ===== */
+
+form label {
+  display: block;
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 2px;
+  margin: 22px 0 10px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #333;
+  background: #080808;
+  padding: 0 15px;
+  transition: 0.3s;
+}
+
+.input-box:focus-within {
+  border-color: red;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.15);
+}
+
+.input-icon {
+  color: red;
+  margin-right: 12px;
+  font-size: 14px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 15px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.input-box input::placeholder {
+  color: #444;
+}
+
+/* ===== SECURITY ROW ===== */
+
+.security-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #777;
+  margin: 22px 0;
+  letter-spacing: 1px;
+}
+
+/* ===== BUTTON ===== */
+
+form button {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid red;
+  background: red;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: transparent;
+  color: red;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+  letter-spacing: 3px;
+}
+
+form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.button-arrow {
+  font-size: 18px;
+}
+
+/* ===== MESSAGE ===== */
+
+.message {
+  margin-top: 15px;
+  color: red;
+  font-size: 11px;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+  letter-spacing: 1px;
+}
+
+/* ===== FOOTER ===== */
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid #222;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #555;
+}
+
+.footer {
+  height: 60px;
+  border-top: 1px solid #222;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #555;
+  position: relative;
+  z-index: 6;
+}
+
+.footer-center {
+  color: #888;
+}
+
+/* ===== FADE ===== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+  .side-text {
+    display: none;
+  }
+
+  .main-container {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .main-container {
+    padding: 20px 15px;
+  }
+
+  .login-card {
+    padding: 25px 20px;
+  }
+
+  .glitch-title {
+    font-size: 23px;
+  }
+
+  .footer {
+    padding: 0 15px;
+    font-size: 8px;
+  }
+
+  .footer-center {
+    display: none;
+  }
+}
