@@ -15,7 +15,7 @@ function App() {
       return;
     }
 
-     const Res = await axios.post("http://localhost:8000/login", {
+     const Res = await axios.post("https://frontend-iota-khaki-23.vercel.app/login", {
       Username: username,
     });
 
